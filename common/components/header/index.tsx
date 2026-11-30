@@ -24,11 +24,9 @@ const Header = () => {
       variants={variants}
       animate={expanded ? "expanded" : "collapsed"}
     >
-      <Link href="/" legacyBehavior>
-        <a className={styles.logo}>
-          <Image src={logo} alt={`${title} logo`} width={50} height={50} />
-          <h2 className={styles.title}>{title}</h2>
-        </a>
+      <Link href="/" className={styles.logo}>
+        <Image src={logo} alt={`${title} logo`} width={50} height={50} />
+        <h2 className={styles.title}>{title}</h2>
       </Link>
       <div className={styles.menu}>
         <a className={expanded ? styles.expanded : ""} onClick={toggleExpanded}>
@@ -39,8 +37,13 @@ const Header = () => {
         className={`${styles.links} ${expanded ? styles.expandedLinks : ""}`}
       >
         {links.map(({ path, text }) => (
-          <Link href={path} key={path} legacyBehavior>
-            <a className={styles.link} onClick={toggleExpanded}>{text}</a>
+          <Link
+            href={path}
+            key={path}
+            className={styles.link}
+            onClick={toggleExpanded}
+          >
+            {text}
           </Link>
         ))}
       </div>

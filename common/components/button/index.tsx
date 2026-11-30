@@ -18,10 +18,12 @@ const Button = ({
   variant = "primary"
 }: ButtonProps) =>
   href ? (
-    <Link href={href} onClick={onClick} legacyBehavior>
-      <a className={`${styles.button} ${styles[variant]} ${className}`}>
-        {children}
-      </a>
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`${styles.button} ${styles[variant]} ${className}`}
+    >
+      {children}
     </Link>
   ) : (
     <button
