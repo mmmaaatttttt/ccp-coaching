@@ -1,7 +1,7 @@
 import Head from "next/head";
 
 type BaseHeadProps = {
-  prefix: String;
+  prefix: string;
 };
 
 const BaseHead = ({ prefix }: BaseHeadProps) => {
