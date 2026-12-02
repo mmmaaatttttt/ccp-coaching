@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import styles from "./SlideFade.module.css";
 
 type Direction = "top" | "bottom" | "left" | "right";
@@ -24,10 +24,12 @@ const SlideFade = ({
   offset = "50px",
   scroll = false
 }: SlideFadeProps) => {
+  const reduceMotion = useReducedMotion();
   const isMobile =
     typeof window === "undefined" ? false : window.innerWidth < 768;
+  // With "reduce motion" turned on, just fade; don't slide.
   const animateProps = {
-    initial: { opacity: 0, [from]: `-${offset}` },
+    initial: { opacity: 0, [from]: reduceMotion ? 0 : `-${offset}` },
     [scroll ? "whileInView" : "animate"]: { opacity: 1, [from]: 0 }
   };
   return (

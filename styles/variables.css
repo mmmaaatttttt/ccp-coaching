@@ -1,13 +1,33 @@
+/* Brand colors, taken from Meg's guide "Little Hands, Big Say". */
 :root {
-  --primary-light: #5a9081;
-  --primary: #467165;
-  --primary-dark: #325249;
+  --teal: #157a66;
+  --teal-deep: #0f5547;
+  --mint: #e8f3ef;
+  --mint-line: #cfe4dc;
+  --mint-ring: #9fcbbb;
+  --peach: #f9dccb;
+  --peach-hover: #f4c9b1;
+  --peach-tint: #fcefe7;
+  --peach-ink: #8a4b2a;
+  --off-white: #fcfbf8;
+  --ink: #23302c;
+  --muted: #51605b;
+  --nav-border: #dcebe5;
+  --on-teal: #e6f3ee;
+  --on-teal-muted: #cfe9df;
 
-  --secondary-light: #efd163;
-  --secondary: #eac435;
-  --secondary-dark: #d6ae16;
+  --radius-lg: 32px;
+  --radius-md: 24px;
+  --radius-sm: 20px;
 
-  --tertiary-light: #f7d6e0;
-  --tertiary: #efabc0;
-  --tertiary-dark: #e780a0;
+  --container: 1200px;
+  --gutter: 24px;
+  --section-space: 96px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 16px;
+    --section-space: 64px;
+  }
 }

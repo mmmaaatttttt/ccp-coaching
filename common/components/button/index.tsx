@@ -6,6 +6,7 @@ type ButtonProps = {
   children: React.ReactNode;
   className?: string;
   variant?: Variant;
+  size?: "sm" | "md" | "lg";
   href?: string;
   onClick?: (evt: React.MouseEvent<HTMLElement>) => void;
 };
@@ -15,23 +16,19 @@ const Button = ({
   children,
   href,
   onClick,
-  variant = "primary"
-}: ButtonProps) =>
-  href ? (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={`${styles.button} ${styles[variant]} ${className}`}
-    >
+  variant = "primary",
+  size = "md"
+}: ButtonProps) => {
+  const classes = `${styles.button} ${styles[variant]} ${styles[size]} ${className}`;
+  return href ? (
+    <Link href={href} onClick={onClick} className={classes}>
       {children}
     </Link>
   ) : (
-    <button
-      className={`${styles.button} ${styles[variant]} ${className}`}
-      onClick={onClick}
-    >
+    <button type="button" className={classes} onClick={onClick}>
       {children}
     </button>
   );
+};
 
 export default Button;

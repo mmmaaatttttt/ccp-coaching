@@ -1,126 +1,155 @@
 .header {
-  background-color: var(--primary);
-  color: white;
-  padding: 0.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  position: relative;
-  font-family: "Quicksand", sans-serif;
-  font-weight: normal;
-  max-height: 4.125rem;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
-.logo {
+.brand {
   display: flex;
-  cursor: pointer;
   align-items: center;
+  gap: 12px;
+  color: var(--teal);
+  text-decoration: none;
 }
 
-.title {
-  margin: 0 0.25rem;
-  cursor: pointer;
-  font-size: 1.75rem;
+.brand:hover {
+  color: var(--teal-deep);
+}
+
+.wordmark {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  font-weight: 600;
+  font-size: 17px;
 }
 
 .link {
-  margin: 0 1rem;
-  font-size: 1.25rem;
-  font-family: "Quicksand", sans-serif;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.menu {
+.link:hover {
+  color: var(--teal);
+}
+
+.link[aria-current="page"] {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.toggle {
   display: none;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 1.5px solid var(--mint-ring);
+  border-radius: 999px;
+  padding: 8px 16px;
+  color: var(--teal-deep);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
   cursor: pointer;
 }
 
-.menu > a {
+/* Three-line icon that turns into an X when open. */
+.bars,
+.bars::before,
+.bars::after {
   display: block;
-  width: 1.75rem;
-  height: 1rem;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition:
+    transform 0.25s,
+    opacity 0.2s;
 }
 
-.menu > a::after,
-.menu > a::before {
+.bars {
+  position: relative;
+}
+
+.bars::before,
+.bars::after {
   content: "";
   position: absolute;
-  top: 0;
-  height: 2px;
-  width: 100%;
-  background: white;
   left: 0;
-  right: 0;
-  transition: all ease-out 0.3s;
 }
 
-.menu > a::after {
-  top: 100%;
+.bars::before {
+  top: -6px;
 }
 
-.menu > a > i {
-  display: block;
-  text-indent: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  height: 2px;
-  background-color: white;
-  width: 100%;
-  position: absolute;
-  top: 50%;
-  transition: all ease-out 0.1s;
+.bars::after {
+  top: 6px;
 }
 
-.menu > a.expanded::after {
-  transform: rotate(-45deg);
-  transform-origin: center;
-  top: 50%;
+.toggle[aria-expanded="true"] .bars {
+  background: transparent;
 }
 
-.menu > a.expanded::before {
-  transform: rotate(45deg);
-  transform-origin: center;
-  top: 50%;
+.toggle[aria-expanded="true"] .bars::before {
+  transform: translateY(6px) rotate(45deg);
 }
 
-.menu > a.expanded > i {
-  opacity: 0;
+.toggle[aria-expanded="true"] .bars::after {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
-@media all and (max-width: 1000px) {
-  .title {
-    font-size: 1.25rem;
-  }
-}
-
-@media all and (max-width: 768px) {
-  .menu {
-    display: flex;
-    align-items: center;
-    top: 1.5625rem;
-    bottom: 0;
-    position: absolute;
-    right: 1rem;
-    height: 1rem;
+@media (max-width: 900px) {
+  .toggle {
+    display: inline-flex;
   }
 
-  .title,
-  .links {
+  .nav {
     display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 0 12px;
+    font-size: 19px;
+  }
+
+  .nav.open {
+    display: flex;
   }
 
   .link {
-    margin-left: 0.5rem;
+    padding: 8px 0;
   }
 
-  .links.expandedLinks {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.8;
+  .cta {
+    margin-top: 12px;
   }
+}
 
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    max-height: 13.125rem;
+@media (prefers-reduced-motion: reduce) {
+  .bars,
+  .bars::before,
+  .bars::after {
+    transition: none;
   }
 }

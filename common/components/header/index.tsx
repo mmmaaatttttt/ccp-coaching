@@ -1,53 +1,61 @@
-import { useState, useMemo } from "react";
-import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import logo from "public/images/logo.svg";
+import { useRouter } from "next/router";
+import Button from "common/components/button";
+import Logo from "common/components/logo";
 import { links } from "./constants";
 import styles from "./Header.module.css";
 
-const title = "Conscious Connected Parenting";
-
 const Header = () => {
-  const [expanded, setExpanded] = useState(false);
-  const toggleExpanded = () => setExpanded(expanded => !expanded);
-  const variants = useMemo(
-    () => ({
-      expanded: { height: `${4.125 + links.length * 2.25}rem` },
-      collapsed: { height: `${4.125}rem` }
-    }),
-    []
-  );
+  const { pathname } = useRouter();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
   return (
-    <motion.header
-      className={`${styles.header} ${expanded ? styles.expanded : ""}`}
-      variants={variants}
-      animate={expanded ? "expanded" : "collapsed"}
-    >
-      <Link href="/" className={styles.logo}>
-        <Image src={logo} alt={`${title} logo`} width={50} height={50} />
-        <h2 className={styles.title}>{title}</h2>
-      </Link>
-      <div className={styles.menu}>
-        <a className={expanded ? styles.expanded : ""} onClick={toggleExpanded}>
-          <i>Menu</i>
-        </a>
+    <header className={styles.header}>
+      <div className={`container ${styles.inner}`}>
+        <Link href="/" className={styles.brand} onClick={close}>
+          <Logo size={52} />
+          <span className={styles.wordmark}>
+            Conscious
+            <br />
+            Connected
+            <br />
+            Parenting
+          </span>
+        </Link>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen(o => !o)}
+        >
+          <span className={styles.bars} aria-hidden="true" />
+          Menu
+        </button>
+        <nav
+          id="site-nav"
+          aria-label="Main"
+          className={`${styles.nav} ${open ? styles.open : ""}`}
+        >
+          {links.map(({ path, text }) => (
+            <Link
+              href={path}
+              key={path}
+              className={styles.link}
+              aria-current={pathname === path ? "page" : undefined}
+              onClick={close}
+            >
+              {text}
+            </Link>
+          ))}
+          <Button href="/contact" size="sm" className={styles.cta} onClick={close}>
+            Book a call
+          </Button>
+        </nav>
       </div>
-      <div
-        className={`${styles.links} ${expanded ? styles.expandedLinks : ""}`}
-      >
-        {links.map(({ path, text }) => (
-          <Link
-            href={path}
-            key={path}
-            className={styles.link}
-            onClick={toggleExpanded}
-          >
-            {text}
-          </Link>
-        ))}
-      </div>
-    </motion.header>
+    </header>
   );
 };
 

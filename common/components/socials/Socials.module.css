@@ -1,0 +1,37 @@
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socials a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.dark a {
+  border: 1.5px solid var(--mint-ring);
+  color: var(--teal);
+}
+
+.dark a:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.light a {
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.light a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
