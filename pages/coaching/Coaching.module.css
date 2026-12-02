@@ -1,50 +1,249 @@
-.coaching1,
-.coaching2,
-.coaching3 {
-  margin: 0 1rem;
+/* Intro */
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+  padding-top: 88px;
+  padding-bottom: var(--section-space);
 }
 
-.img {
-  display: block;
-  margin: 0 auto;
+.introText {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
-@media all and (max-width: 900px) {
-  .img {
-    max-width: 100%;
-    height: auto;
-  }
+.h1 {
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.1;
 }
 
-@media all and (min-width: 901px) {
-  .coaching1 section {
-    padding-bottom: 8rem;
+.introLead {
+  font-size: 20px;
+}
+
+.introImage {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.introRings {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  margin-left: -210px;
+}
+
+.arch {
+  position: relative;
+  width: 320px;
+  height: 446px;
+  object-fit: cover;
+  border-radius: 160px 160px var(--radius-lg) var(--radius-lg);
+}
+
+/* How it works */
+
+.how {
+  background: var(--mint);
+}
+
+.howInner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.h2 {
+  font-size: clamp(30px, 3.4vw, 40px);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.step {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+}
+
+.stepInner {
+  flex: 1;
+  background: #ffffff;
+  border: 1.5px solid var(--mint-line);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stepNumber {
+  align-self: flex-start;
+  background: var(--peach);
+  color: var(--peach-ink);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.stepTitle {
+  font-size: 24px;
+}
+
+/* Inside the course */
+
+.inside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding-top: 104px;
+  padding-bottom: var(--section-space);
+}
+
+.insideText {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.insideNote {
+  flex: 1 1 380px;
+  min-width: 0;
+  background: var(--mint);
+  border-radius: 28px;
+  padding: 44px 40px;
+}
+
+.insideNoteText {
+  font-size: clamp(22px, 2.4vw, 27px);
+  line-height: 1.35;
+}
+
+/* After the course */
+
+.after {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 104px;
+}
+
+.afterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.afterCard {
+  flex: 1 1 420px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1.5px solid var(--mint-line);
+  border-radius: var(--radius-md);
+  padding: 36px;
+}
+
+/* Shefali Tsabary quote */
+
+.quoteBand {
+  position: relative;
+  overflow: hidden;
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.quoteRings {
+  position: absolute;
+  left: -260px;
+  bottom: -300px;
+}
+
+.quoteInner {
+  max-width: 900px;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.quoteFigure {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quote {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.quoteName {
+  font-weight: 700;
+  color: var(--on-teal-muted);
+}
+
+.ctas {
+  display: flex;
+  justify-content: center;
+  padding-top: 88px;
+  padding-bottom: 104px;
+}
+
+@media (max-width: 600px) {
+  .intro {
+    padding-top: 56px;
+    gap: 48px;
   }
 
-  .coaching2 {
-    display: flex;
-    margin-top: -11rem;
-    margin-left: 3rem;
-    align-items: center;
+  .arch {
+    width: 280px;
+    height: 390px;
+    border-radius: 140px 140px var(--radius-lg) var(--radius-lg);
   }
 
-  .coaching2 section {
-    max-width: 700px;
-    padding-right: 10rem;
+  .stepInner,
+  .afterCard {
+    padding: 28px 24px;
   }
 
-  .coaching2 .img {
-    position: relative;
-    left: -8rem;
+  .inside {
+    padding-top: 64px;
+    gap: 40px;
   }
 
-  .coaching3 {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
+  .insideNote {
+    padding: 32px 24px;
   }
 
-  .coaching3 section {
-    margin-left: 2rem;
+  .after {
+    padding-bottom: 64px;
+  }
+
+  .quote {
+    font-size: 19px;
+  }
+
+  .ctas {
+    padding-top: 56px;
+    padding-bottom: 64px;
   }
 }
