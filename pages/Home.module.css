@@ -1,114 +1,315 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  border-radius: 2rem;
-  align-items: center;
-  position: relative;
-}
+/* Hero */
 
-.imageWrapper {
-  line-height: 0;
+.hero {
   position: relative;
   overflow: hidden;
-  height: 600px;
-  width: 100%;
+  background: var(--teal);
+  color: #ffffff;
 }
 
-.imageWrapper > img {
-  object-fit: cover;
-  opacity: 0.5;
-}
-
-.descriptionImageWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-
-.descriptionImageWrapper > img {
-  margin-bottom: 1rem;
-}
-
-.bubble {
+.heroRingsRight {
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 50px;
-  padding: 3rem 1rem;
-  margin: 1rem;
-  background: none;
+  right: -300px;
+  bottom: -380px;
 }
 
-.col2 {
+.heroRingsLeft {
+  position: absolute;
+  left: -230px;
+  top: -230px;
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding-top: 88px;
+  padding-bottom: 96px;
+}
+
+.heroText {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heroEyebrow {
+  color: var(--on-teal-muted);
+}
+
+.heroTitle {
+  color: #ffffff;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.heroLead {
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--on-teal);
+  max-width: 34ch;
+}
+
+.heroImage {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.heroImage img {
   width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: 55% 40%;
+  border-radius: var(--radius-lg);
 }
 
-.imageDescription {
-  border-radius: 50px;
-}
+/* Sound familiar? */
 
-.program {
-  max-width: 400px;
-}
-
-.endorsements {
+.intro {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 64px;
+  padding-top: 104px;
+  padding-bottom: var(--section-space);
 }
 
-.endorsements > div {
-  flex: 1;
+.introText {
+  flex: 1 1 520px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 20px;
+}
+
+.h2 {
+  font-size: clamp(30px, 3.4vw, 40px);
+}
+
+.mintNote {
+  background: var(--mint);
+  border-radius: var(--radius-sm);
+  padding: 24px 28px;
+}
+
+.mintNoteKicker {
+  margin-top: 10px;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--teal-deep);
+}
+
+.introImage {
+  flex: 1 1 340px;
+  min-width: 0;
+  position: relative;
+  display: flex;
   justify-content: center;
 }
 
-.contact > div {
-  background-color: white;
-  border-radius: 50px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  flex: 1;
-  align-self: stretch;
+.introRings {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  margin-left: -210px;
 }
 
-@media all and (min-width: 901px) {
-  .bubble {
-    bottom: -50px;
-    z-index: 100;
-    margin: 0;
-    max-width: 50vw;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    background: var(--secondary);
+.arch {
+  position: relative;
+  width: 340px;
+  height: 480px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 170px 170px var(--radius-lg) var(--radius-lg);
+}
+
+/* How we work together */
+
+.programs {
+  background: var(--mint);
+}
+
+.programsInner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.programsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.programCard {
+  flex: 1 1 400px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1.5px solid var(--mint-line);
+  border-radius: var(--radius-md);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.programTitle {
+  font-size: 30px;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checklist li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.check {
+  flex: none;
+  margin-top: 3px;
+  color: var(--teal);
+}
+
+.programAside {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 8px 8px 8px 16px;
+}
+
+.programAsideText {
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.3;
+}
+
+/* What parents say */
+
+.quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.quotesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.quotesRow > * {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+/* What changes */
+
+.changesWrap {
+  padding-bottom: 104px;
+}
+
+.changes {
+  background: var(--mint);
+  border-radius: var(--radius-lg);
+  padding: 64px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.changesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.changeCard {
+  flex: 1 1 300px;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.changeIcon {
+  color: var(--teal);
+}
+
+.changeTitle {
+  font-size: 28px;
+}
+
+.changeList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .heroInner {
+    padding-top: 56px;
+    padding-bottom: 64px;
+    gap: 40px;
   }
 
-  .imageWrapper > img {
-    opacity: 1;
+  .heroLead {
+    font-size: 19px;
   }
 
-  .descriptionImageWrapper {
-    margin-top: 4rem;
+  .heroImage img {
+    height: 340px;
   }
 
-  .section {
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: stretch;
+  .intro {
+    padding-top: 64px;
+    gap: 48px;
   }
 
-  .container {
-    margin-top: 25px;
+  .arch {
+    height: 420px;
   }
 
-  .col2 {
-    width: 50%;
+  .programCard {
+    padding: 28px 24px;
   }
 
-  .secondary {
-    padding: 1rem;
+  .programAside {
+    padding: 0;
+  }
+
+  .changesWrap {
+    padding-bottom: 64px;
+  }
+
+  .changes {
+    padding: 40px 16px;
+  }
+
+  .changeCard {
+    padding: 28px 24px;
   }
 }
