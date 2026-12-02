@@ -28,10 +28,6 @@
 .calendar {
   flex: 2 1 560px;
   min-width: 0;
-  background: #ffffff;
-  border: 1.5px solid var(--mint-line);
-  border-radius: 28px;
-  overflow: hidden;
 }
 
 .side {
@@ -50,22 +46,10 @@
   border-radius: 28px;
 }
 
-.follow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
 @media (max-width: 600px) {
   .page {
     padding-top: 56px;
     padding-bottom: 64px;
     gap: 32px;
-  }
-
-  .calendar {
-    border-radius: var(--radius-sm);
   }
 }

@@ -1,8 +1,7 @@
 import type { NextPage } from "next";
 import Image from "next/image";
-import { InlineWidget } from "react-calendly";
 import BaseHead from "common/components/base_head";
-import Socials from "common/components/socials";
+import BookingCalendar from "common/components/booking_calendar";
 import SlideFade from "common/components/slide_fade";
 import contact from "public/images/contact.png";
 import styles from "./Contact.module.css";
@@ -21,13 +20,7 @@ const Contact: NextPage = () => {
         </SlideFade>
 
         <div className={styles.row}>
-          <div className={styles.calendar}>
-            <InlineWidget
-              url="https://calendly.com/ccpcoachmeg/30min"
-              styles={{ height: "720px", minWidth: "280px" }}
-              pageSettings={{ primaryColor: "157a66", textColor: "23302c" }}
-            />
-          </div>
+          <BookingCalendar className={styles.calendar} />
 
           <SlideFade from="right" delay={0.25} scroll className={styles.side}>
             <Image
@@ -36,10 +29,6 @@ const Contact: NextPage = () => {
               sizes="(max-width: 900px) 100vw, 380px"
               className={styles.photo}
             />
-            <div className={styles.follow}>
-              <p className="eyebrow">Follow along</p>
-              <Socials />
-            </div>
           </SlideFade>
         </div>
       </section>
