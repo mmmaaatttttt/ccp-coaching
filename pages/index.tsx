@@ -235,7 +235,7 @@ const Home: NextPage = () => {
               ))}
             </div>
             <div className="center">
-              <Button href="/contact">Contact me</Button>
+              <Button href="/contact">Book a free discovery call</Button>
             </div>
           </div>
         </SlideFade>

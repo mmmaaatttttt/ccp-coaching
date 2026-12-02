@@ -33,8 +33,7 @@ const Coaching: NextPage = () => {
           <p className="eyebrow">Coaching</p>
           <h1 className={styles.h1}>The Ultimate Parenting Success Course</h1>
           <p className={styles.introLead}>
-            The Ultimate Parenting Success Course is about you making profound
-            shifts in your parenting and family relationships. Rooted in
+            This course is about you making profound shifts in your parenting and family relationships. Rooted in
             connection, as well as brain, nervous system, and attachment
             science, this program supports you to become the parent you long to
             be. It provides a deep, transformational experience for you as a
