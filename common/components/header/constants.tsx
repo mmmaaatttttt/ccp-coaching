@@ -1,3 +1,4 @@
+// Header nav. The booking page is reached through the "Book a call" button.
 export const links = [
   {
     path: "/about",
@@ -10,9 +11,10 @@ export const links = [
   {
     path: "/endorsements",
     text: "Endorsements"
-  },
-  {
-    path: "/contact",
-    text: "Contact"
   }
 ];
+
+export const contactLink = {
+  path: "/contact",
+  text: "Contact"
+};

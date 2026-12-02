@@ -42,6 +42,12 @@
   color: #ffffff;
 }
 
+/* "Book a call" while on the booking page */
+.primary[aria-current="page"] {
+  background-color: var(--teal-deep);
+  box-shadow: 0 0 0 3px var(--mint-line);
+}
+
 .outline {
   background-color: transparent;
   border-color: var(--teal);

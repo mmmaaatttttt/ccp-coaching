@@ -2,7 +2,7 @@ import Link from "next/link";
 import Circles from "common/components/circles";
 import Logo from "common/components/logo";
 import Socials from "common/components/socials";
-import { links } from "common/components/header/constants";
+import { contactLink, links } from "common/components/header/constants";
 import styles from "./Footer.module.css";
 
 const Footer = () => (
@@ -26,7 +26,7 @@ const Footer = () => (
           </span>
         </Link>
         <nav aria-label="Footer" className={styles.nav}>
-          {links.map(({ path, text }) => (
+          {[...links, contactLink].map(({ path, text }) => (
             <Link href={path} key={path}>
               {text}
             </Link>

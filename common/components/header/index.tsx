@@ -50,7 +50,13 @@ const Header = () => {
               {text}
             </Link>
           ))}
-          <Button href="/contact" size="sm" className={styles.cta} onClick={close}>
+          <Button
+            href="/contact"
+            size="sm"
+            className={styles.cta}
+            onClick={close}
+            current={pathname === "/contact"}
+          >
             Book a call
           </Button>
         </nav>
