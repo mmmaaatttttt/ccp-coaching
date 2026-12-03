@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import styles from "./SlideFade.module.css";
 
 type Direction = "top" | "bottom" | "left" | "right";
@@ -14,6 +14,33 @@ type SlideFadeProps = {
   scroll?: boolean;
 };
 
+const startTransform = (from: Direction, offset: string) => {
+  switch (from) {
+    case "left":
+      return `translateX(-${offset})`;
+    case "right":
+      return `translateX(${offset})`;
+    case "top":
+      return `translateY(-${offset})`;
+    case "bottom":
+      return `translateY(${offset})`;
+  }
+};
+
+/**
+ * Slides and fades its children in.
+ *
+ * Without `scroll`, the animation is plain CSS, so it starts as soon as the
+ * page paints instead of waiting for JavaScript. That keeps the top of each
+ * page from sitting invisible while scripts load.
+ *
+ * With `scroll`, it animates whenever the element enters the viewport (and
+ * resets when it leaves). `amount` is how much must be visible: "some" means
+ * any of it, "all" means all of it, or pass a fraction.
+ *
+ * Reduced motion fades without sliding, and mobile ignores `delay`. Both are
+ * handled in the CSS.
+ */
 const SlideFade = ({
   amount = "some",
   children,
@@ -24,23 +51,35 @@ const SlideFade = ({
   offset = "50px",
   scroll = false
 }: SlideFadeProps) => {
-  const reduceMotion = useReducedMotion();
-  const isMobile =
-    typeof window === "undefined" ? false : window.innerWidth < 768;
-  // With "reduce motion" turned on, just fade; don't slide.
-  const animateProps = {
-    initial: { opacity: 0, [from]: reduceMotion ? 0 : `-${offset}` },
-    [scroll ? "whileInView" : "animate"]: { opacity: 1, [from]: 0 }
-  };
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!scroll || !el) return;
+    const threshold = amount === "some" ? 0 : amount === "all" ? 1 : amount;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [scroll, amount]);
+
+  const vars = {
+    "--sf-from": startTransform(from, offset),
+    "--sf-delay": `${delay}s`,
+    "--sf-duration": `${duration}s`
+  } as React.CSSProperties;
+
+  const mode = scroll
+    ? `${styles.scroll} ${inView ? styles.inView : ""}`
+    : styles.mount;
+
   return (
-    <motion.div
-      className={`${styles.slideFade} ${className}`}
-      transition={{ delay: isMobile ? 0 : delay, duration }}
-      viewport={{ amount }}
-      {...animateProps}
-    >
+    <div ref={ref} className={`${styles.slideFade} ${mode} ${className}`} style={vars}>
       {children}
-    </motion.div>
+    </div>
   );
 };
 
