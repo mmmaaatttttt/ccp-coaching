@@ -1,3 +1,48 @@
 .slideFade {
   position: relative;
+  --sf-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* On page load: pure CSS, so it doesn't wait for JavaScript. */
+.mount {
+  animation: slideFadeIn var(--sf-duration) var(--sf-ease) var(--sf-delay) both;
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: var(--sf-from);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* On scroll: hidden until the observer marks it in view. */
+.scroll {
+  opacity: 0;
+  transform: var(--sf-from);
+  transition:
+    opacity var(--sf-duration) var(--sf-ease) var(--sf-delay),
+    transform var(--sf-duration) var(--sf-ease) var(--sf-delay);
+}
+
+.scroll.inView {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mobile: no stagger delays. */
+@media (max-width: 767px) {
+  .slideFade {
+    --sf-delay: 0s !important;
+  }
+}
+
+/* Reduced motion: fade only, no slide. */
+@media (prefers-reduced-motion: reduce) {
+  .slideFade {
+    --sf-from: none !important;
+  }
 }
