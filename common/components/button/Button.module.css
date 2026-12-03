@@ -1,42 +1,73 @@
 .button {
-  padding: 0.5rem 1rem;
-  border-radius: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: 999px;
   cursor: pointer;
-  font-size: 1rem;
-  border: none;
-  font-weight: 500;
-  font-family: "Quicksand", serif;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.sm {
+  font-size: 16px;
+  padding: 10px 20px;
+}
+
+.md {
+  font-size: 17px;
+  padding: 13px 26px;
+}
+
+.lg {
+  font-size: 18px;
+  padding: 15px 30px;
 }
 
 .primary {
-  background-color: var(--primary);
-  color: #fff;
-  transition: background-color 0.2s;
+  background-color: var(--teal);
+  color: #ffffff;
 }
 
-.primary:focus-within,
-.primary:hover {
-  background-color: var(--primary-dark);
+.primary:hover,
+.primary:focus-visible {
+  background-color: var(--teal-deep);
+  color: #ffffff;
 }
 
-.secondary {
-  background-color: var(--secondary);
-  color: #000;
-  transition: background-color 0.2s;
+/* "Book a call" while on the booking page */
+.primary[aria-current="page"] {
+  background-color: var(--teal-deep);
+  box-shadow: 0 0 0 3px var(--mint-line);
 }
 
-.secondary:focus-within,
-.secondary:hover {
-  background-color: var(--secondary-dark);
+.outline {
+  background-color: transparent;
+  border-color: var(--teal);
+  color: var(--teal);
 }
 
-.tertiary {
-  background-color: var(--tertiary);
-  color: #000;
-  transition: background-color 0.2s;
+.outline:hover,
+.outline:focus-visible {
+  background-color: var(--teal);
+  color: #ffffff;
 }
 
-.tertiary:focus-within,
-.tertiary:hover {
-  background-color: var(--tertiary-dark);
+/* For teal backgrounds */
+.peach {
+  background-color: var(--peach);
+  color: var(--teal-deep);
+}
+
+.peach:hover,
+.peach:focus-visible {
+  background-color: var(--peach-hover);
+  color: var(--teal-deep);
 }

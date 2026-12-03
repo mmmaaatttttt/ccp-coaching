@@ -1,62 +1,203 @@
-.img {
-  border-radius: 50px;
-  display: block;
-  margin: 0 auto;
+/* Intro */
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+  padding-top: 88px;
+  padding-bottom: var(--section-space);
 }
 
-.about1,
-.about2 {
-  margin: 0 1rem;
+.introText {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
-@media all and (max-width: 900px) {
-  .img {
-    max-width: 100%;
-    height: auto;
-  }
+.h1 {
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.08;
 }
 
-@media all and (min-width: 901px) {
-  .img {
-    display: inline-block;
-    margin: 0;
-    margin-left: 1rem;
+.introImage {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.introRings {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  margin-left: -260px;
+}
+
+.familyImg {
+  position: relative;
+  width: 460px;
+  height: auto;
+  aspect-ratio: 460 / 452;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+/* My story */
+
+.story {
+  background: var(--mint);
+}
+
+.storyInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.storyImage {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.storyImage img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.storyText {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.storyKicker {
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.25;
+}
+
+/* Turning point */
+
+.turn {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: var(--section-space);
+  padding-bottom: 88px;
+}
+
+.turnKicker {
+  font-size: clamp(22px, 2.4vw, 26px);
+  line-height: 1.35;
+}
+
+/* Pull quote */
+
+.pull {
+  position: relative;
+  overflow: hidden;
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.pullRings {
+  position: absolute;
+  right: -260px;
+  top: -200px;
+}
+
+.pullInner {
+  max-width: 1000px;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+  text-align: center;
+}
+
+.pullQuote {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.18;
+}
+
+/* Why I do this */
+
+.why {
+  padding-top: var(--section-space);
+  padding-bottom: 40px;
+}
+
+.whyPanel {
+  background: var(--peach-tint);
+  border-radius: var(--radius-lg);
+  padding: 56px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  width: 200px;
+  height: auto;
+}
+
+.whyText {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 24px;
+  padding-bottom: 104px;
+}
+
+@media (max-width: 600px) {
+  .intro {
+    padding-top: 56px;
+    gap: 48px;
   }
 
-  .about1 {
-    display: flex;
-    margin-top: 3rem;
-    position: relative;
+  /* Smaller rings so they stay inside this section on phones. */
+  .introRings {
+    width: 400px;
+    height: 400px;
+    top: -24px;
+    margin-left: -200px;
   }
 
-  .about1 section {
-    padding-right: 6rem;
-    padding-bottom: 40rem;
-    max-width: 750px;
+  .storyImage img {
+    height: 300px;
   }
 
-  .about1 .img {
-    position: relative;
-    top: -2.5rem;
-    left: -6rem;
+  .whyPanel {
+    padding: 36px 24px;
+    gap: 28px;
   }
 
-  .about2 {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    position: relative;
-    justify-content: center;
-    margin-top: -44rem;
+  .badge {
+    width: 150px;
   }
 
-  .about2 section {
-    max-width: 750px;
-    padding-left: 6rem;
-  }
-
-  .about2 .img {
-    position: relative;
-    left: 3rem;
+  .ctas {
+    padding-bottom: 64px;
   }
 }
