@@ -35,7 +35,8 @@ const Footer = () => (
         <Socials tone="light" />
       </div>
       <div className={styles.bottom}>
-        © {new Date().getFullYear()} Conscious Connected Parenting
+        <span>© {new Date().getFullYear()} Conscious Connected Parenting</span>
+        <Link href="/privacy">Privacy policy</Link>
       </div>
     </div>
   </footer>

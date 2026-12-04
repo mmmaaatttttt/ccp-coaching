@@ -2,12 +2,17 @@ import Head from "next/head";
 
 type BaseHeadProps = {
   prefix: string;
+  description?: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
 };
 
-const BaseHead = ({ prefix }: BaseHeadProps) => {
+const BaseHead = ({
+  prefix,
+  description = "Conscious Connected Parenting - parent coaching services provided by Megan Lane",
+  noindex = false
+}: BaseHeadProps) => {
   const title = `${prefix} - Conscious Connected Parenting`;
-  const description =
-    "Conscious Connected Parenting - parent coaching services provided by Megan Lane";
   const image = "/images/social.png";
   return (
     <Head>
@@ -15,6 +20,7 @@ const BaseHead = ({ prefix }: BaseHeadProps) => {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta name="description" content={description} />
+      {noindex && <meta name="robots" content="noindex" />}
       <meta property="og:image" content={image} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
