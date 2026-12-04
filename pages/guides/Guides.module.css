@@ -1,0 +1,167 @@
+.intro {
+  padding-top: 80px;
+  padding-bottom: 48px;
+}
+
+.introText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.h1 {
+  font-size: clamp(34px, 4.2vw, 52px);
+  line-height: 1.12;
+  max-width: 20ch;
+}
+
+.lead {
+  font-size: 20px;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.cards {
+  padding-bottom: 104px;
+}
+
+.card {
+  /* Leaves room for the sticky header when linked to with #cheat-sheet. */
+  scroll-margin-top: 120px;
+  background: #ffffff;
+  border: 1.5px solid var(--mint-line);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.about {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.thumb {
+  flex: none;
+  width: 160px;
+  height: auto;
+  border: 1px solid var(--nav-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(15, 85, 71, 0.12);
+  transform: rotate(-3deg);
+}
+
+.summaryText {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.badge {
+  align-self: flex-start;
+  background: var(--peach);
+  color: var(--peach-ink);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.title {
+  font-size: 32px;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.meta {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checklist li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.checklist strong {
+  color: var(--teal-deep);
+}
+
+.check {
+  flex: none;
+  margin-top: 3px;
+  color: var(--teal);
+}
+
+.signup {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.notice {
+  background: var(--peach-tint);
+  color: var(--peach-ink);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .intro {
+    padding-top: 56px;
+    padding-bottom: 32px;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .cards {
+    padding-bottom: 64px;
+  }
+
+  .card {
+    padding: 28px 20px;
+    gap: 28px;
+  }
+
+  .thumb {
+    width: 120px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

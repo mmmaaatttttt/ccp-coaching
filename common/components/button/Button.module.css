@@ -71,3 +71,8 @@
   background-color: var(--peach-hover);
   color: var(--teal-deep);
 }
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
