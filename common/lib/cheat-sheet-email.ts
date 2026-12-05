@@ -22,7 +22,14 @@ export const cheatSheetEmail = (
 
   const html = `<!doctype html>
 <html lang="en">
-<body style="margin:0;background:#fcfbf8;">
+<head>
+<style>
+  /* If a mail app still auto-links the address, keep it footer-gray. */
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }
+  u + #body a { color: inherit; text-decoration: none; font: inherit; }
+</style>
+</head>
+<body id="body" style="margin:0;background:#fcfbf8;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#23302c;font-size:17px;line-height:1.6;">
   <tr><td style="padding:32px 24px;">
     <p style="margin:0 0 16px;">${escapeHtml(greeting)}</p>
@@ -34,9 +41,9 @@ export const cheatSheetEmail = (
     <p style="margin:0;">Warmly,<br>Meg</p>
   </td></tr>
   <tr><td style="padding:0 24px 32px;font-size:13px;color:#51605b;">
-    Conscious Connected Parenting · <a href="${escapeHtml(siteUrl)}" style="color:#51605b;">ccpcoaching.com</a><br>
+    Conscious Connected Parenting · <a href="${escapeHtml(siteUrl)}" style="color:#51605b;text-decoration:underline;">ccpcoaching.com</a><br>
     ${POSTAL_ADDRESS_HTML}<br>
-    Don't want emails from Meg? <a href="${escapeHtml(unsubscribeUrl)}" style="color:#51605b;">Unsubscribe</a>
+    Don't want emails from Meg? <a href="${escapeHtml(unsubscribeUrl)}" style="color:#51605b;text-decoration:underline;">Unsubscribe</a>
   </td></tr>
 </table>
 </body>
