@@ -183,6 +183,17 @@
   color: var(--teal);
 }
 
+.inside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.insideTitle {
+  font-size: 20px;
+  color: var(--teal-deep);
+}
+
 .signup {
   flex: 1 1 400px;
   min-width: 0;

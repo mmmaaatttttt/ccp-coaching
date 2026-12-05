@@ -20,6 +20,36 @@ const CheckIcon = () => (
   </svg>
 );
 
+const CHEAT_SHEET_SECTIONS = [
+  {
+    title: "Anchor yourself first.",
+    detail:
+      "Breathe, feel your feet on the ground, notice what's alive in you, and offer it compassion."
+  },
+  {
+    title: "Make it playful.",
+    detail:
+      "Make it a challenge, play dumb, use a silly voice, bring a toy to life, program your robot, and more."
+  },
+  {
+    title: "Share the power.",
+    detail:
+      "Two “yes” choices, information instead of directives, a job to do, and making them the expert."
+  },
+  {
+    title: "Connect first.",
+    detail: "Three yeses, and wanting it more than they do."
+  },
+  {
+    title: "Help them get started.",
+    detail: "Work together, and start with the tiniest step."
+  },
+  {
+    title: "Still stuck?",
+    detail: "How to pause, reconnect, and try again."
+  }
+];
+
 const Guides: NextPage = () => {
   const { query } = useRouter();
   const inactiveLink = query.link === "inactive";
@@ -75,22 +105,20 @@ const Guides: NextPage = () => {
                   <p className={styles.meta}>One page · PDF</p>
                 </div>
               </div>
-              <ul className={styles.checklist}>
-                <li>
-                  <CheckIcon />
-                  <span>
-                    <strong>Step 1: Anchor yourself first.</strong> Connect
-                    before you correct.
-                  </span>
-                </li>
-                <li>
-                  <CheckIcon />
-                  <span>
-                    <strong>Step 2: Pick a tool.</strong> Make it playful,
-                    share the power, connect first, help them get started.
-                  </span>
-                </li>
-              </ul>
+              {/* Condensed from the cheat sheet's own headings and tool names. */}
+              <div className={styles.inside}>
+                <h3 className={styles.insideTitle}>What&apos;s inside</h3>
+                <ul className={styles.checklist}>
+                  {CHEAT_SHEET_SECTIONS.map(({ title, detail }) => (
+                    <li key={title}>
+                      <CheckIcon />
+                      <span>
+                        <strong>{title}</strong> {detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className={styles.signup}>
