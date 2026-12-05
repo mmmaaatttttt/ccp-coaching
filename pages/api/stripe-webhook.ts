@@ -1,6 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { littleHandsEmail } from "common/lib/little-hands-email";
-import { isLittleHandsPurchase, littleHandsDownloadUrl } from "common/lib/little-hands";
+import {
+  NEWSLETTER_OPT_IN,
+  isLittleHandsPurchase,
+  littleHandsDownloadUrl
+} from "common/lib/little-hands";
 import { resendConfig, sendEmail, upsertContact } from "common/lib/resend";
 import { siteOrigin } from "common/lib/site-origin";
 import { type CheckoutSession, verifyWebhookSignature } from "common/lib/stripe";
@@ -70,8 +74,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // A non-2xx response makes Stripe retry the webhook.
   if (!sent) return res.status(502).json({ error: "email" });
 
-  // Buying doesn't join the list; only Stripe's promotional-emails checkbox does.
-  if (session.consent?.promotions === "opt_in") {
+  // Buying doesn't join the list; only the opt-in checkbox on the card does.
+  if (session.client_reference_id === NEWSLETTER_OPT_IN) {
     const firstName = name.trim().split(/\s+/)[0] ?? "";
     const contactId = await upsertContact(cfg, email.toLowerCase(), firstName);
     if (!contactId) return res.status(502).json({ error: "contact" });

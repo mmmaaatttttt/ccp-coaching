@@ -1,5 +1,8 @@
 import type { NextPage } from "next";
+import Link from "next/link";
 import { useRouter } from "next/router";
+import { useState } from "react";
+import { littleHandsBuyUrl } from "common/lib/little-hands";
 import BaseHead from "common/components/base_head";
 import Button from "common/components/button";
 import CoachingCta from "common/components/coaching_cta";
@@ -37,6 +40,7 @@ const Guides: NextPage = () => {
   const { query } = useRouter();
   const inactiveLink = query.link === "inactive";
   const inactivePurchase = query.purchase === "inactive";
+  const [optIn, setOptIn] = useState(false);
 
   return (
     <>
@@ -162,8 +166,23 @@ const Guides: NextPage = () => {
                 <p className={styles.price}>
                   $10 <span>one-time purchase</span>
                 </p>
+                <label className={styles.optIn}>
+                  <input
+                    type="checkbox"
+                    checked={optIn}
+                    onChange={evt => setOptIn(evt.target.checked)}
+                  />
+                  <span>
+                    Also send me occasional notes from Meg. Unsubscribe anytime.{" "}
+                    <Link href="/privacy">Privacy policy</Link>
+                  </span>
+                </label>
                 {LITTLE_HANDS_URL ? (
-                  <Button href={LITTLE_HANDS_URL} size="lg" className={styles.buyButton}>
+                  <Button
+                    href={littleHandsBuyUrl(LITTLE_HANDS_URL, optIn)}
+                    size="lg"
+                    className={styles.buyButton}
+                  >
                     Buy the guide
                   </Button>
                 ) : (

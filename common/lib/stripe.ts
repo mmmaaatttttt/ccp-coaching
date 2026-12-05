@@ -38,7 +38,6 @@ export type CheckoutSession = {
   payment_link: string | null;
   payment_status: "paid" | "unpaid" | "no_payment_required";
   customer_details: { email: string | null; name: string | null } | null;
-  consent: { promotions: "opt_in" | "opt_out" | null } | null;
   client_reference_id: string | null;
 };
 
