@@ -42,6 +42,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 28px;
 }
 
@@ -157,41 +158,6 @@
   font-size: 15px;
   font-weight: 600;
   color: var(--teal);
-}
-
-.checklist {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.checklist li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.checklist strong {
-  color: var(--teal-deep);
-}
-
-.check {
-  flex: none;
-  margin-top: 3px;
-  color: var(--teal);
-}
-
-.inside {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.insideTitle {
-  font-size: 20px;
-  color: var(--teal-deep);
 }
 
 .signup {

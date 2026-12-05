@@ -6,41 +6,6 @@ import GuideSignup from "common/components/guide_signup";
 import SlideFade from "common/components/slide_fade";
 import styles from "./Guides.module.css";
 
-const CheckIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className={styles.check}>
-    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.8" />
-    <path
-      d="M7.5 12.5l3 3 6-6.5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-// DRAFT summary for Meg's approval. It sells the sheet without giving away
-// the tools themselves.
-const CHEAT_SHEET_SECTIONS = [
-  {
-    title: "A quick reset for you.",
-    detail: "Steady yourself first, so you can connect before you correct."
-  },
-  {
-    title: "16 tools for the moment itself.",
-    detail: "Ways to make it playful, share the power, connect first, and help them get started."
-  },
-  {
-    title: "Words you can use.",
-    detail: "Real examples of what to say, ready for the next standoff."
-  },
-  {
-    title: "A plan for when you're still stuck.",
-    detail: "Because some days nothing works, and that's okay."
-  }
-];
-
 const Guides: NextPage = () => {
   const { query } = useRouter();
   const inactiveLink = query.link === "inactive";
@@ -95,19 +60,6 @@ const Guides: NextPage = () => {
                   </p>
                   <p className={styles.meta}>One page · PDF</p>
                 </div>
-              </div>
-              <div className={styles.inside}>
-                <h3 className={styles.insideTitle}>What&apos;s inside</h3>
-                <ul className={styles.checklist}>
-                  {CHEAT_SHEET_SECTIONS.map(({ title, detail }) => (
-                    <li key={title}>
-                      <CheckIcon />
-                      <span>
-                        <strong>{title}</strong> {detail}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
 
