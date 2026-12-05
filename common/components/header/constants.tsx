@@ -11,6 +11,10 @@ export const links = [
   {
     path: "/endorsements",
     text: "Endorsements"
+  },
+  {
+    path: "/guides",
+    text: "Guides"
   }
 ];
 

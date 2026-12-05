@@ -70,6 +70,18 @@
   padding-top: 20px;
   font-size: 15px;
   color: var(--on-teal-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.bottom a {
+  color: var(--on-teal-muted);
+}
+
+.bottom a:hover {
+  color: var(--peach);
 }
 
 @media (max-width: 600px) {
