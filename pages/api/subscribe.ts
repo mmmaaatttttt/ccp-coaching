@@ -44,6 +44,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const sent = await sendEmail(cfg, {
     to: email,
     ...cheatSheetEmail(firstName, downloadUrl, origin, unsubscribeUrl),
+    tag: "cheat-sheet",
     // One-click unsubscribe (RFC 8058): mail apps POST to this URL directly.
     headers: {
       "List-Unsubscribe": `<${origin}/api/unsubscribe?${query}>`,

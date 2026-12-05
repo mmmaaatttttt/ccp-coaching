@@ -1,14 +1,42 @@
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import BaseHead from "common/components/base_head";
+import Button from "common/components/button";
 import CoachingCta from "common/components/coaching_cta";
 import GuideSignup from "common/components/guide_signup";
 import SlideFade from "common/components/slide_fade";
 import styles from "./Guides.module.css";
 
+const CheckIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className={styles.check}>
+    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    <path
+      d="M7.5 12.5l3 3 6-6.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+// Build-time, so changing the link needs a redeploy. Deploy previews can point
+// at a test-mode link through Netlify's per-context env vars.
+const LITTLE_HANDS_URL = process.env.NEXT_PUBLIC_LITTLE_HANDS_URL;
+
+// DRAFT placeholders until Meg sends the guide's section titles.
+const LITTLE_HANDS_SECTIONS = [
+  "DRAFT section title 1",
+  "DRAFT section title 2",
+  "DRAFT section title 3",
+  "DRAFT section title 4"
+];
+
 const Guides: NextPage = () => {
   const { query } = useRouter();
   const inactiveLink = query.link === "inactive";
+  const inactivePurchase = query.purchase === "inactive";
 
   return (
     <>
@@ -72,6 +100,83 @@ const Guides: NextPage = () => {
                 </p>
               )}
               <GuideSignup />
+            </div>
+          </article>
+        </SlideFade>
+
+        <SlideFade from="bottom" delay={0.15}>
+          <article id="little-hands" className={styles.card}>
+            <div className={styles.about}>
+              <div className={styles.summary}>
+                <div className={styles.thumb} aria-hidden="true">
+                  <div className={styles.thumbHeader}>
+                    <span>Little Hands, Big Say</span>
+                    <i />
+                  </div>
+                  <div className={styles.thumbBand} />
+                  <div className={styles.thumbCols}>
+                    <div>
+                      <i className={styles.thumbBox} />
+                      <i className={styles.thumbPeach} />
+                    </div>
+                    <div>
+                      <i className={styles.thumbTeal} />
+                      <i className={styles.thumbBox} />
+                    </div>
+                  </div>
+                </div>
+                {/* DRAFT copy: subtitle and meta line await Meg's approval. */}
+                <div className={styles.summaryText}>
+                  <span className={styles.badge}>$10</span>
+                  <h2 className={styles.title}>Little Hands, Big Say</h2>
+                  <p className={styles.subtitle}>
+                    Everyday ways to give your child a real say, and have fewer
+                    power struggles.
+                  </p>
+                  <p className={styles.meta}>Ages 6 and under · PDF</p>
+                </div>
+              </div>
+              <div className={styles.inside}>
+                <h3 className={styles.insideTitle}>What&apos;s inside</h3>
+                <ul className={styles.checklist}>
+                  {LITTLE_HANDS_SECTIONS.map(title => (
+                    <li key={title}>
+                      <CheckIcon />
+                      <span>{title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className={styles.signup}>
+              {inactivePurchase && (
+                // DRAFT copy
+                <p className={styles.notice} role="status">
+                  That download link didn&apos;t work. If you bought the guide,
+                  email meg@ccpcoaching.com and I&apos;ll sort it out.
+                </p>
+              )}
+              {/* DRAFT copy in this panel, for Meg's approval. */}
+              <div className={styles.buy}>
+                <p className={styles.price}>
+                  $10 <span>one-time purchase</span>
+                </p>
+                {LITTLE_HANDS_URL ? (
+                  <Button href={LITTLE_HANDS_URL} size="lg" className={styles.buyButton}>
+                    Buy the guide
+                  </Button>
+                ) : (
+                  <Button size="lg" className={styles.buyButton} disabled>
+                    Coming soon
+                  </Button>
+                )}
+                <p className={styles.consent}>
+                  Secure checkout through Stripe. Your download link arrives by
+                  email, and your receipt will say &ldquo;Sold through
+                  Link&rdquo;.
+                </p>
+              </div>
             </div>
           </article>
         </SlideFade>

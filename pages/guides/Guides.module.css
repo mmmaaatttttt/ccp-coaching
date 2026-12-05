@@ -23,6 +23,9 @@
 
 .cards {
   padding-bottom: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
 .card {
@@ -122,7 +125,13 @@
 }
 
 .thumbTeal {
+  flex: 1;
   background: var(--teal);
+}
+
+.thumbPeach {
+  flex: 1;
+  background: var(--peach);
 }
 
 .summaryText {
@@ -169,6 +178,58 @@
   gap: 16px;
 }
 
+.inside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.insideTitle {
+  font-size: 20px;
+  color: var(--teal-deep);
+}
+
+.buy {
+  background: var(--mint);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.price {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--teal-deep);
+}
+
+.price span {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.buyButton {
+  width: 100%;
+}
+
+.buyButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.consent {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .notice {
   background: var(--peach-tint);
   color: var(--peach-ink);
@@ -198,6 +259,10 @@
 
   .thumb {
     width: 130px;
+  }
+
+  .buy {
+    padding: 22px 18px;
   }
 
   .title {
