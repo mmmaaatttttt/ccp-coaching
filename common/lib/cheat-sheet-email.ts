@@ -3,6 +3,10 @@ const escapeHtml = (s: string) =>
 
 // CAN-SPAM requires a postal address in every marketing email.
 const POSTAL_ADDRESS = "10685-B Hazelhurst Dr. #44307, Houston, TX 77043, USA";
+// Zero-width non-joiners stop Gmail and Apple Mail from turning the address
+// into a maps link.
+const POSTAL_ADDRESS_HTML =
+  "10685-B Hazel&zwnj;hurst Dr. #44307, Hous&zwnj;ton, TX 77&zwnj;043, USA";
 
 export const cheatSheetEmail = (
   firstName: string,
@@ -31,7 +35,7 @@ export const cheatSheetEmail = (
   </td></tr>
   <tr><td style="padding:0 24px 32px;font-size:13px;color:#51605b;">
     Conscious Connected Parenting · <a href="${escapeHtml(siteUrl)}" style="color:#51605b;">ccpcoaching.com</a><br>
-    ${POSTAL_ADDRESS}<br>
+    ${POSTAL_ADDRESS_HTML}<br>
     Don't want emails from Meg? <a href="${escapeHtml(unsubscribeUrl)}" style="color:#51605b;">Unsubscribe</a>
   </td></tr>
 </table>

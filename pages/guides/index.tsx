@@ -98,7 +98,7 @@ const Guides: NextPage = () => {
                 // DRAFT copy
                 <p className={styles.notice} role="status">
                   That download link is only for current subscribers. Sign up
-                  below and we&apos;ll send you a fresh one.
+                  below to get a fresh one.
                 </p>
               )}
               <GuideSignup />

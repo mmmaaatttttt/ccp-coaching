@@ -32,9 +32,9 @@ const Thanks: NextPage = () => (
         <div className={styles.box}>
           <h2 className={styles.h2}>Didn&apos;t get it?</h2>
           <p>
-            Check your Promotions or Spam folder. Still nothing? You can{" "}
-            <Link href="/guides#cheat-sheet">sign up again</Link> and we&apos;ll
-            send it to you.
+            Check your Promotions or Spam folder. Still nothing?{" "}
+            <Link href="/guides#cheat-sheet">Sign up again</Link> to get another
+            copy.
           </p>
         </div>
 

@@ -19,52 +19,52 @@ const Privacy: NextPage = () => (
       </header>
 
       <section className={styles.section}>
-        <h2>Who we are</h2>
+        <h2>Who I am</h2>
         <p>
-          This website belongs to Conscious Connected Parenting, Meg Lane&apos;s
-          parent coaching practice. If you have any questions about your
-          information, email {contactEmail}.
+          I&apos;m Meg Lane, and this is the website for Conscious Connected
+          Parenting, my parent coaching practice. If you have any questions
+          about your information, email me at {contactEmail}.
         </p>
       </section>
 
       <section className={styles.section}>
-        <h2>What we collect and why</h2>
+        <h2>What I collect and why</h2>
         <h3>When you sign up for a free guide</h3>
         <p>
-          We ask for your first name and email address. We use them to send you
-          the guide and occasional emails from Meg. Your details are stored with
-          Resend, the service we use to send email.
+          I ask for your first name and email address. I use them to send you
+          the guide and occasional emails from me. Your details are stored with
+          Resend, the service I use to send email.
         </p>
         <h3>When you book a call</h3>
         <p>
           Bookings are handled by Calendly, which collects what you enter on the
-          booking form so Meg can meet with you. Booking a call does not add you
+          booking form so I can meet with you. Booking a call does not add you
           to the mailing list.
         </p>
         <h3>When you visit the site</h3>
         <p>
           The site is hosted by Netlify, which keeps standard server logs (such
-          as IP address and browser type) to run and protect the site. We
+          as IP address and browser type) to run and protect the site. I
           don&apos;t use advertising trackers. The Calendly booking calendar on
           the Contact page may set its own cookies.
         </p>
       </section>
 
       <section className={styles.section}>
-        <h2>What we don&apos;t do</h2>
-        <p>We never sell or rent your information.</p>
+        <h2>What I don&apos;t do</h2>
+        <p>I never sell or rent your information.</p>
       </section>
 
       <section className={styles.section}>
         <h2>Your choices</h2>
         <p>
           Every email includes an unsubscribe link. To see, correct or delete
-          the information we hold about you, email {contactEmail}.
+          the information I hold about you, email me at {contactEmail}.
         </p>
       </section>
 
       <section className={styles.section}>
-        <h2>The services we use</h2>
+        <h2>The services I use</h2>
         <ul>
           <li>
             Resend: <a href="https://resend.com/legal/privacy-policy">privacy policy</a>

@@ -8,7 +8,7 @@ import styles from "./GuideSignup.module.css";
 const errors: Record<string, string> = {
   name: "Please enter your first name.",
   email: "Please enter a valid email address.",
-  failed: "Something went wrong on our end. Please try again in a minute."
+  failed: "Something went wrong. Please try again in a minute."
 };
 
 type GuideSignupProps = {
