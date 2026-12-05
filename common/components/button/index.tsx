@@ -10,6 +10,8 @@ type ButtonProps = {
   href?: string;
   /** Marks a link as the current page (aria-current="page"). */
   current?: boolean;
+  type?: "button" | "submit";
+  disabled?: boolean;
   onClick?: (evt: React.MouseEvent<HTMLElement>) => void;
 };
 
@@ -20,7 +22,9 @@ const Button = ({
   onClick,
   variant = "primary",
   size = "md",
-  current = false
+  current = false,
+  type = "button",
+  disabled = false
 }: ButtonProps) => {
   const classes = `${styles.button} ${styles[variant]} ${styles[size]} ${className}`;
   return href ? (
@@ -33,7 +37,7 @@ const Button = ({
       {children}
     </Link>
   ) : (
-    <button type="button" className={classes} onClick={onClick}>
+    <button type={type} className={classes} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   );

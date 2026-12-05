@@ -1,0 +1,67 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.rings {
+  position: absolute;
+  right: -180px;
+  bottom: -260px;
+}
+
+.band .inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.card {
+  background: var(--teal);
+  color: var(--on-teal);
+  border-radius: var(--radius-md);
+  padding: 32px;
+}
+
+.card .inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  color: #ffffff;
+  font-size: clamp(26px, 3.2vw, 40px);
+}
+
+.card .title {
+  font-size: 26px;
+}
+
+.text {
+  max-width: 58ch;
+}
+
+.band .text {
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  .band .inner {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .card {
+    padding: 26px 20px;
+  }
+
+  .band .text {
+    font-size: 18px;
+  }
+}
