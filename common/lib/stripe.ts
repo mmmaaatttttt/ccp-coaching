@@ -57,8 +57,15 @@ export const getCheckoutSession = async (id: string): Promise<CheckoutSession | 
   });
   if (!res.ok) {
     if (res.status !== 404) {
-      const body = await res.json().catch(() => null);
-      console.error("Stripe session lookup failed", res.status, body?.error?.message);
+      const text = await res.text();
+      let message = text.slice(0, 200);
+      try {
+        message = JSON.parse(text)?.error?.message ?? message;
+      } catch {
+        // Not JSON (e.g. an HTML error page during an outage), so the raw
+        // start of the body is the best clue.
+      }
+      console.error("Stripe session lookup failed", res.status, message);
     }
     return null;
   }

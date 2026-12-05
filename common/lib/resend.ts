@@ -29,7 +29,7 @@ const call = async (
   cfg: Config,
   method: "GET" | "POST" | "PATCH",
   path: string,
-  body?: unknown,
+  body?: Record<string, unknown>,
   extraHeaders?: Record<string, string>
 ): Promise<ResendResponse> => {
   const res = await fetch(`${API}${path}`, {
