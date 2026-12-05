@@ -19,7 +19,12 @@ export const isLittleHandsPurchase = (session: CheckoutSession) => {
     console.error("LITTLE_HANDS_PAYMENT_LINK_ID is missing");
     return false;
   }
-  return session.payment_link === linkId && session.payment_status === "paid";
+  // A 100%-off promotion code completes checkout with nothing to pay, and that
+  // buyer is owed the guide too.
+  return (
+    session.payment_link === linkId &&
+    (session.payment_status === "paid" || session.payment_status === "no_payment_required")
+  );
 };
 
 // Checkout Session IDs are long and random, so the ID works as the buyer's
