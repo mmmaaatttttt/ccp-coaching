@@ -29,13 +29,15 @@ const call = async (
   cfg: Config,
   method: "GET" | "POST" | "PATCH",
   path: string,
-  body?: unknown
+  body?: Record<string, unknown>,
+  extraHeaders?: Record<string, string>
 ): Promise<ResendResponse> => {
   const res = await fetch(`${API}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${cfg.apiKey}`,
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      ...extraHeaders
     },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
@@ -90,19 +92,29 @@ type Email = {
   html: string;
   text: string;
   headers?: Record<string, string>;
+  tag: string;
+  // Resend drops a repeat send with the same key for 24 hours, so retried
+  // webhooks don't email twice.
+  idempotencyKey?: string;
 };
 
 export const sendEmail = async (cfg: Config, email: Email): Promise<boolean> => {
-  const res = await call(cfg, "POST", "/emails", {
-    from: cfg.from,
-    to: email.to,
-    subject: email.subject,
-    html: email.html,
-    text: email.text,
-    ...(cfg.replyTo ? { reply_to: cfg.replyTo } : {}),
-    ...(email.headers ? { headers: email.headers } : {}),
-    tags: [{ name: "type", value: "cheat-sheet" }]
-  });
+  const res = await call(
+    cfg,
+    "POST",
+    "/emails",
+    {
+      from: cfg.from,
+      to: email.to,
+      subject: email.subject,
+      html: email.html,
+      text: email.text,
+      ...(cfg.replyTo ? { reply_to: cfg.replyTo } : {}),
+      ...(email.headers ? { headers: email.headers } : {}),
+      tags: [{ name: "type", value: email.tag }]
+    },
+    email.idempotencyKey ? { "Idempotency-Key": email.idempotencyKey } : undefined
+  );
   if (!res.ok) {
     console.error("Resend send failed", res.status, res.data?.message);
   }
