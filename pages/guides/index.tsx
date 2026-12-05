@@ -10,35 +10,9 @@ import GuideSignup from "common/components/guide_signup";
 import SlideFade from "common/components/slide_fade";
 import styles from "./Guides.module.css";
 
-const CheckIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className={styles.check}>
-    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.8" />
-    <path
-      d="M7.5 12.5l3 3 6-6.5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 // Build-time, so changing the link needs a redeploy. Deploy previews can point
 // at a test-mode link through Netlify's per-context env vars.
 const LITTLE_HANDS_URL = process.env.NEXT_PUBLIC_LITTLE_HANDS_URL;
-
-const LITTLE_HANDS_SECTIONS = [
-  "Choices that actually feel like choices",
-  "Real responsibilities",
-  "Set up the space for independence",
-  "Creative and playful ideas",
-  "Let them lead",
-  "Real tools and real skills",
-  "Their voice, their body",
-  "Creative projects and play",
-  "A few gentle reminders"
-];
 
 const Guides: NextPage = () => {
   const { query } = useRouter();
@@ -142,17 +116,6 @@ const Guides: NextPage = () => {
                   </p>
                   <p className={styles.meta}>7 pages · PDF</p>
                 </div>
-              </div>
-              <div className={styles.inside}>
-                <h3 className={styles.insideTitle}>What&apos;s inside</h3>
-                <ul className={styles.checklist}>
-                  {LITTLE_HANDS_SECTIONS.map(title => (
-                    <li key={title}>
-                      <CheckIcon />
-                      <span>{title}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
 

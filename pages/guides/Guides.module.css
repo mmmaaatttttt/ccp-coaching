@@ -178,17 +178,6 @@
   gap: 16px;
 }
 
-.inside {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.insideTitle {
-  font-size: 20px;
-  color: var(--teal-deep);
-}
-
 .buy {
   background: var(--mint);
   border-radius: var(--radius-md);
