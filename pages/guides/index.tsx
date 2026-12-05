@@ -28,12 +28,16 @@ const CheckIcon = () => (
 // at a test-mode link through Netlify's per-context env vars.
 const LITTLE_HANDS_URL = process.env.NEXT_PUBLIC_LITTLE_HANDS_URL;
 
-// DRAFT placeholders until Meg sends the guide's section titles.
 const LITTLE_HANDS_SECTIONS = [
-  "DRAFT section title 1",
-  "DRAFT section title 2",
-  "DRAFT section title 3",
-  "DRAFT section title 4"
+  "Choices that actually feel like choices",
+  "Real responsibilities",
+  "Set up the space for independence",
+  "Creative and playful ideas",
+  "Let them lead",
+  "Real tools and real skills",
+  "Their voice, their body",
+  "Creative projects and play",
+  "A few gentle reminders"
 ];
 
 const Guides: NextPage = () => {
@@ -129,15 +133,14 @@ const Guides: NextPage = () => {
                     </div>
                   </div>
                 </div>
-                {/* DRAFT copy: subtitle and meta line await Meg's approval. */}
                 <div className={styles.summaryText}>
                   <span className={styles.badge}>$10</span>
                   <h2 className={styles.title}>Little Hands, Big Say</h2>
                   <p className={styles.subtitle}>
-                    Everyday ways to give your child a real say, and have fewer
-                    power struggles.
+                    Everyday ways to support agency and autonomy in children
+                    ages 6 and under.
                   </p>
-                  <p className={styles.meta}>Ages 6 and under · PDF</p>
+                  <p className={styles.meta}>7 pages · PDF</p>
                 </div>
               </div>
               <div className={styles.inside}>
