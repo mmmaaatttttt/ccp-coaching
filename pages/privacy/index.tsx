@@ -2,8 +2,8 @@ import type { NextPage } from "next";
 import BaseHead from "common/components/base_head";
 import styles from "./Privacy.module.css";
 
-// DRAFT for Meg's approval. [CONTACT EMAIL] must be filled in before merging.
-const CONTACT_EMAIL = "[CONTACT EMAIL]";
+// DRAFT for Meg's approval.
+const contactEmail = <a href="mailto:meg@ccpcoaching.com">meg@ccpcoaching.com</a>;
 
 const Privacy: NextPage = () => (
   <>
@@ -23,7 +23,7 @@ const Privacy: NextPage = () => (
         <p>
           This website belongs to Conscious Connected Parenting, Meg Lane&apos;s
           parent coaching practice. If you have any questions about your
-          information, email {CONTACT_EMAIL}.
+          information, email {contactEmail}.
         </p>
       </section>
 
@@ -59,7 +59,7 @@ const Privacy: NextPage = () => (
         <h2>Your choices</h2>
         <p>
           Every email includes an unsubscribe link. To see, correct or delete
-          the information we hold about you, email {CONTACT_EMAIL}.
+          the information we hold about you, email {contactEmail}.
         </p>
       </section>
 
