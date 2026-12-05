@@ -20,33 +20,24 @@ const CheckIcon = () => (
   </svg>
 );
 
+// DRAFT summary for Meg's approval. It sells the sheet without giving away
+// the tools themselves.
 const CHEAT_SHEET_SECTIONS = [
   {
-    title: "Anchor yourself first.",
-    detail:
-      "Breathe, feel your feet on the ground, notice what's alive in you, and offer it compassion."
+    title: "A quick reset for you.",
+    detail: "Steady yourself first, so you can connect before you correct."
   },
   {
-    title: "Make it playful.",
-    detail:
-      "Make it a challenge, play dumb, use a silly voice, bring a toy to life, program your robot, and more."
+    title: "16 tools for the moment itself.",
+    detail: "Ways to make it playful, share the power, connect first, and help them get started."
   },
   {
-    title: "Share the power.",
-    detail:
-      "Two “yes” choices, information instead of directives, a job to do, and making them the expert."
+    title: "Words you can use.",
+    detail: "Real examples of what to say, ready for the next standoff."
   },
   {
-    title: "Connect first.",
-    detail: "Three yeses, and wanting it more than they do."
-  },
-  {
-    title: "Help them get started.",
-    detail: "Work together, and start with the tiniest step."
-  },
-  {
-    title: "Still stuck?",
-    detail: "How to pause, reconnect, and try again."
+    title: "A plan for when you're still stuck.",
+    detail: "Because some days nothing works, and that's okay."
   }
 ];
 
@@ -105,7 +96,6 @@ const Guides: NextPage = () => {
                   <p className={styles.meta}>One page · PDF</p>
                 </div>
               </div>
-              {/* Condensed from the cheat sheet's own headings and tool names. */}
               <div className={styles.inside}>
                 <h3 className={styles.insideTitle}>What&apos;s inside</h3>
                 <ul className={styles.checklist}>
