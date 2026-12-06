@@ -3,7 +3,6 @@
   --sf-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-/* On page load: pure CSS, so it doesn't wait for JavaScript. */
 .mount {
   animation: slideFadeIn var(--sf-duration) var(--sf-ease) var(--sf-delay) both;
 }
@@ -19,8 +18,9 @@
   }
 }
 
-/* On scroll: hidden until the observer marks it in view. */
-.scroll {
+/* Children move, not the observed element, so the slide can't push it back
+   across the observer's threshold and make it flicker. */
+.scroll > * {
   opacity: 0;
   transform: var(--sf-from);
   transition:
@@ -28,19 +28,17 @@
     transform var(--sf-duration) var(--sf-ease) var(--sf-delay);
 }
 
-.scroll.inView {
+.scroll.inView > * {
   opacity: 1;
   transform: none;
 }
 
-/* Mobile: no stagger delays. */
 @media (max-width: 767px) {
   .slideFade {
     --sf-delay: 0s !important;
   }
 }
 
-/* Reduced motion: fade only, no slide. */
 @media (prefers-reduced-motion: reduce) {
   .slideFade {
     --sf-from: none !important;

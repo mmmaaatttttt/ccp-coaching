@@ -35,7 +35,7 @@ const startTransform = (from: Direction, offset: string) => {
  * page from sitting invisible while scripts load.
  *
  * With `scroll`, it animates whenever the element enters the viewport (and
- * resets when it leaves). `amount` is how much must be visible: "some" means
+ * resets once it's fully out). `amount` is how much must be visible: "some" means
  * any of it, "all" means all of it, or pass a fraction.
  *
  * Reduced motion fades without sliding, and mobile ignores `delay`. Both are
@@ -58,9 +58,14 @@ const SlideFade = ({
     const el = ref.current;
     if (!scroll || !el) return;
     const threshold = amount === "some" ? 0 : amount === "all" ? 1 : amount;
+    // Resetting only once fully off screen keeps iOS toolbar resizes at the
+    // page bottom from toggling it.
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold }
+      ([entry]) => {
+        if (!entry.isIntersecting) setInView(false);
+        else if (entry.intersectionRatio >= threshold) setInView(true);
+      },
+      { threshold: [0, threshold] }
     );
     observer.observe(el);
     return () => observer.disconnect();
