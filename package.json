@@ -8,19 +8,19 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.12",
-    "next": "^16.4.6",
+    "@netlify/blobs": "^11.1.13",
+    "next": "^16.5.2",
     "react": "^19.3.1",
     "react-bootstrap-icons": "^1.11.6",
     "react-calendly": "^4.4.0",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.10",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^10.15.0",
-    "eslint-config-next": "^16.4.6",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.2",
     "typescript": "~5.9.3"
   }
 }
